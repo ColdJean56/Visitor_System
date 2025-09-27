@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>방문 신청 내역 조회</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color:#f8f9fa; font-family:Pretendard,sans-serif; }
+    .container { max-width: 900px; margin-top:40px; }
+    .logo {
+      display:block;
+      margin:0 auto 20px;
+      height:60px;
+    }
+    .header-bar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+    .btn-all {
+      background-color:#03a9f4;
+      color:white;
+      font-weight:bold;
+      padding:8px 16px;
+      border-radius:6px;
+      text-decoration:none;
+    }
+    .btn-all:hover {
+      background-color:#0288d1;
+      color:white;
+    }
+    .card { margin-bottom:25px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+    .card-header { background:linear-gradient(45deg,#ff9800,#ff5722); color:white; font-weight:bold; font-size:18px; border-top-left-radius:12px; border-top-right-radius:12px; }
+    label { font-weight:500; }
+    .btn-submit { background-color:#ff7043; color:white; font-weight:bold; padding:10px 25px; border-radius:8px; transition:.2s; }
+    .btn-submit:hover { background-color:#e64a19; }
+    .no-data { margin-top:20px; font-size:16px; color:red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 로고 -->
+    <img src="{{ url_for('static', filename='images/daewoong_logo.png') }}" alt="대웅 로고" class="logo">
+
+    <!-- 제목 + 모든 내역 버튼 -->
+    <div class="header-bar">
+      <h2 class="mb-0">방문 신청 내역 조회</h2>
+      <a href="/history_all" class="btn-all">모든 내역 조회</a>
+    </div>
+
+    <!-- 방문자 인증 -->
+    <div class="card">
+      <div class="card-header">✔ 방문자 인증</div>
+      <div class="card-body">
+        <form method="POST" action="/history" class="row g-3">
+          <div class="col-md-6">
+            <label>방문자 성함</label>
+            <input type="text" class="form-control" name="name">
+          </div>
+          <div class="col-md-6">
+            <label>방문자 전화번호</label>
+            <input type="text" class="form-control" name="phone2">
+          </div>
+          <div class="col-12 text-center mt-3">
+            <button type="submit" class="btn btn-submit">조회하기</button>
+            <a href="/" class="btn btn-secondary">홈으로</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 조회 결과 -->
+    {% if searched %}
+      {% if visitors %}
+      <div class="card">
+        <div class="card-header">✔ 신청 내역</div>
+        <div class="card-body">
+          <table class="table table-bordered text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>방문자</th>
+                <th>전화번호</th>
+                <th>업체</th>
+                <th>목적</th>
+                <th>인원</th>
+                <th>차량</th>
+                <th>방문 시작</th>
+                <th>방문 종료</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for v in visitors %}
+              <tr>
+                <td>{{ v.applicant2 }}</td>
+                <td>{{ v.phone2 }}</td>
+                <td>{{ v.org }}</td>
+                <td>{{ v.purpose }}</td>
+                <td>{{ v.people }}</td>
+                <td>{{ v.car_info }}</td>
+                <td>{{ v.start_date }} {{ v.start_time }}</td>
+                <td>{{ v.end_date }} {{ v.end_time }}</td>
+                <td>{{ v.status }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% else %}
+        <p class="no-data">조회된 신청 내역이 없습니다.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
